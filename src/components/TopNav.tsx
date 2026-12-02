@@ -12,7 +12,6 @@ interface TopNavProps {
 }
 
 const NAV_ITEMS: Array<{id: NavSection; label: string}> = [
-  {id: 'feed', label: 'Comunidade'},
   {id: 'scrap-art', label: 'Arte com Sucata'},
   {id: 'challenges', label: 'Desafios'},
 ];
@@ -30,18 +29,16 @@ export const TopNav: React.FC<TopNavProps> = ({
         {/* Zone 1: Single-element Brand Wordmark */}
         <button
           type="button"
-          onClick={() => onSelectSection('feed')}
+          onClick={() => onSelectSection('scrap-art')}
           className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284c7] rounded-lg"
         >
           <BrandLogo variant="compact" />
         </button>
 
-        {/* Zone 2: 4 single-line text navigation links */}
+        {/* Zone 2: Single-line text navigation links */}
         <nav className="hidden md:flex items-center gap-7" aria-label="Navegação principal">
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              activeSection === item.id ||
-              (item.id === 'feed' && activeSection === 'saved');
+            const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}

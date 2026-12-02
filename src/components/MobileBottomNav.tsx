@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Bookmark,
-  Compass,
   Palette,
   Trophy,
 } from 'lucide-react';
@@ -17,7 +16,6 @@ const MOBILE_TABS: Array<{
   label: string;
   Icon: React.ComponentType<{className?: string}>;
 }> = [
-  {id: 'feed', label: 'Feed', Icon: Compass},
   {id: 'scrap-art', label: 'Sucata', Icon: Palette},
   {id: 'challenges', label: 'Desafios', Icon: Trophy},
   {id: 'saved', label: 'Salvos', Icon: Bookmark},
@@ -32,7 +30,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden eco-glass border-t border-[#bccac0]/45"
       aria-label="Navegação rápida"
     >
-      <div className="grid grid-cols-4 h-14 items-center px-1">
+      <div className="grid grid-cols-3 h-14 items-center px-1">
         {MOBILE_TABS.map(({id, label, Icon}) => {
           const isActive = activeSection === id;
           return (

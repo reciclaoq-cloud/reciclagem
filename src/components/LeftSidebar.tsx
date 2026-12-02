@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ArrowLeftRight,
   Bookmark,
-  Compass,
   Palette,
   Trophy,
 } from 'lucide-react';
@@ -17,7 +16,6 @@ interface LeftSidebarProps {
   onOpenBeforeAfter: () => void;
   beforeAfterCount: number;
   savedCount: number;
-  totalPosts: number;
 }
 
 const COMMUNITY_LINKS: Array<{
@@ -25,7 +23,6 @@ const COMMUNITY_LINKS: Array<{
   label: string;
   Icon: React.ComponentType<{className?: string}>;
 }> = [
-  {id: 'feed', label: 'Feed da Comunidade', Icon: Compass},
   {id: 'scrap-art', label: 'Arte com Sucata', Icon: Palette},
   {id: 'challenges', label: 'Desafios Diários', Icon: Trophy},
   {id: 'saved', label: 'Dicas Salvas', Icon: Bookmark},
@@ -39,7 +36,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   onOpenBeforeAfter,
   beforeAfterCount,
   savedCount,
-  totalPosts,
 }) => {
   return (
     <aside className="space-y-6">
@@ -50,12 +46,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
         <nav className="space-y-1" aria-label="Menu da comunidade">
           {COMMUNITY_LINKS.map(({id, label, Icon}) => {
             const isActive = activeSection === id;
-            const trailing =
-              id === 'saved'
-                ? savedCount
-                : id === 'feed'
-                  ? totalPosts
-                  : undefined;
+            const trailing = id === 'saved' ? savedCount : undefined;
 
             return (
               <button

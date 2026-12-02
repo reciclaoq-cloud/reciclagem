@@ -74,10 +74,7 @@ export default function App() {
   );
   const [syncError, setSyncError] = useState<string | null>(null);
 
-  const [activeSection, setActiveSection] = useState<NavSection>('feed');
-  const [selectedCategory, setSelectedCategory] = useState<PostCategory>(
-    PostCategory.ALL,
-  );
+  const [activeSection, setActiveSection] = useState<NavSection>('scrap-art');
   const [selectedCraft, setSelectedCraft] = useState<CraftSubcategory | null>(
     null,
   );
@@ -282,11 +279,6 @@ export default function App() {
 
   const handleSelectSection = (section: NavSection) => {
     setActiveSection(section);
-    if (section === 'scrap-art') {
-      setSelectedCategory(PostCategory.SCRAP_ART);
-    } else if (section === 'feed') {
-      setSelectedCategory(PostCategory.ALL);
-    }
     window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
@@ -478,14 +470,7 @@ export default function App() {
     if (postWithOwner.craftSubcategory) {
       setSelectedCraft(postWithOwner.craftSubcategory);
     }
-    setActiveSection(
-      postWithOwner.category === PostCategory.SCRAP_ART ? 'scrap-art' : 'feed',
-    );
-    setSelectedCategory(
-      postWithOwner.category === PostCategory.SCRAP_ART
-        ? PostCategory.SCRAP_ART
-        : PostCategory.ALL,
-    );
+    setActiveSection('scrap-art');
     setSelectedMaterial(MaterialType.ALL);
   };
 
@@ -718,13 +703,6 @@ export default function App() {
       ) {
         return false;
       }
-      if (
-        activeSection === 'feed' &&
-        selectedCategory !== PostCategory.ALL &&
-        post.category !== selectedCategory
-      ) {
-        return false;
-      }
       if (selectedCraft && post.craftSubcategory !== selectedCraft) {
         return false;
       }
@@ -741,7 +719,6 @@ export default function App() {
   }, [
     visibleBasePosts,
     activeSection,
-    selectedCategory,
     selectedCraft,
     selectedMaterial,
   ]);
@@ -853,18 +830,15 @@ export default function App() {
               }
               beforeAfterCount={beforeAfterEntries.length}
               savedCount={savedCount}
-              totalPosts={visibleBasePosts.length}
             />
           </div>
 
-          {/* Center Feed / Studio / Challenges Pane */}
+          {/* Center Studio / Challenges Pane */}
           <div className="lg:col-span-6 space-y-5 min-w-0">
-            {(activeSection === 'feed' ||
-              activeSection === 'scrap-art' ||
-              activeSection === 'saved') && (
+            {(activeSection === 'scrap-art' || activeSection === 'saved') && (
               <>
                 {/* 4 Intuitive Blue & Green Craft Categories with 3D Images, Upload & Before/After */}
-                {(activeSection === 'feed' || activeSection === 'scrap-art') && (
+                {activeSection === 'scrap-art' && (
                   <CreativeCategoriesStrip
                     selectedCraft={selectedCraft}
                     onSelectCraft={setSelectedCraft}
@@ -961,13 +935,6 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-5 font-semibold">
             <button
               type="button"
-              onClick={() => handleSelectSection('feed')}
-              className="hover:text-[#0b1c30]"
-            >
-              Comunidade
-            </button>
-            <button
-              type="button"
               onClick={() => handleSelectSection('scrap-art')}
               className="hover:text-[#0b1c30]"
             >
@@ -1049,7 +1016,7 @@ export default function App() {
         initialPointId={mapModalState.pointId}
         onFilterFeedByMaterial={(mat) => {
           setSelectedMaterial(mat);
-          setActiveSection('feed');
+          setActiveSection('scrap-art');
         }}
       />
 

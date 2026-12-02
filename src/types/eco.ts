@@ -36,7 +36,6 @@ export type IllustrationTheme =
   | 'craft-instrumentos';
 
 export type NavSection =
-  | 'feed'
   | 'scrap-art'
   | 'challenges'
   | 'saved';
