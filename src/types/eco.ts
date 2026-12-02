@@ -38,8 +38,6 @@ export type IllustrationTheme =
 export type NavSection =
   | 'feed'
   | 'scrap-art'
-  | 'ai-reuse'
-  | 'triage'
   | 'challenges'
   | 'saved';
 

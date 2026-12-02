@@ -3,20 +3,15 @@ import {
   ArrowLeftRight,
   Bookmark,
   Compass,
-  Filter,
   Palette,
-  ScanSearch,
-  Sparkles,
   Trophy,
 } from 'lucide-react';
-import {CraftSubcategory, MaterialType, NavSection} from '../types/eco';
+import {CraftSubcategory, NavSection} from '../types/eco';
 import {CRAFT_CATEGORIES} from './CreativeCategoriesStrip';
 
 interface LeftSidebarProps {
   activeSection: NavSection;
   onSelectSection: (section: NavSection) => void;
-  selectedMaterial: MaterialType;
-  onSelectMaterial: (material: MaterialType) => void;
   selectedCraft: CraftSubcategory | null;
   onSelectCraft: (craft: CraftSubcategory | null) => void;
   onOpenBeforeAfter: () => void;
@@ -32,27 +27,13 @@ const COMMUNITY_LINKS: Array<{
 }> = [
   {id: 'feed', label: 'Feed da Comunidade', Icon: Compass},
   {id: 'scrap-art', label: 'Arte com Sucata', Icon: Palette},
-  {id: 'ai-reuse', label: 'Reutilização com IA', Icon: Sparkles},
-  {id: 'triage', label: 'Guia de Triagem', Icon: ScanSearch},
   {id: 'challenges', label: 'Desafios Diários', Icon: Trophy},
   {id: 'saved', label: 'Dicas Salvas', Icon: Bookmark},
-];
-
-const MATERIAL_FILTERS: MaterialType[] = [
-  MaterialType.ALL,
-  MaterialType.PET,
-  MaterialType.ALUMINUM,
-  MaterialType.GLASS,
-  MaterialType.CARDBOARD,
-  MaterialType.ORGANIC,
-  MaterialType.TEXTILE,
 ];
 
 export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   activeSection,
   onSelectSection,
-  selectedMaterial,
-  onSelectMaterial,
   selectedCraft,
   onSelectCraft,
   onOpenBeforeAfter,
@@ -137,7 +118,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-1.5 mb-5">
+        <div className="grid grid-cols-1 gap-1.5">
           {CRAFT_CATEGORIES.map((cat) => {
             const active = selectedCraft === cat.id;
             const isGreen = cat.colorScheme === 'green';
@@ -147,11 +128,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                 type="button"
                 onClick={() => {
                   onSelectCraft(active ? null : cat.id);
-                  if (
-                    activeSection === 'triage' ||
-                    activeSection === 'challenges' ||
-                    activeSection === 'ai-reuse'
-                  ) {
+                  if (activeSection === 'challenges') {
                     onSelectSection('scrap-art');
                   }
                 }}
@@ -167,54 +144,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               >
                 <cat.Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{cat.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="my-4 border-t border-[#bccac0]/35" />
-
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#6d7a72]">
-            <Filter className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Filtrar por material</span>
-          </h2>
-          {selectedMaterial !== MaterialType.ALL && (
-            <button
-              type="button"
-              onClick={() => onSelectMaterial(MaterialType.ALL)}
-              className="text-xs font-semibold text-[#0284c7] hover:underline"
-            >
-              Limpar
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {MATERIAL_FILTERS.map((material) => {
-            const isSelected = selectedMaterial === material;
-            const label = material === MaterialType.ALL ? 'Todos' : material;
-            return (
-              <button
-                key={material}
-                type="button"
-                onClick={() => {
-                  onSelectMaterial(material);
-                  if (
-                    activeSection === 'triage' ||
-                    activeSection === 'challenges' ||
-                    activeSection === 'ai-reuse'
-                  ) {
-                    onSelectSection('feed');
-                  }
-                }}
-                className={`rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284c7] ${
-                  isSelected
-                    ? 'bg-[#006398] text-white'
-                    : 'bg-[#eff4ff] text-[#3d4a42] hover:bg-[#dce9ff] hover:text-[#0b1c30]'
-                }`}
-              >
-                {label}
               </button>
             );
           })}
